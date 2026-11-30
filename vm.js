@@ -1,4 +1,4 @@
-(function(){var P='919966196013';function wa(t){return 'https://wa.me/'+P+'?text='+encodeURIComponent(t)}
+(function(){var P='919110657751';function wa(t){return 'https://wa.me/'+P+'?text='+encodeURIComponent(t)}
 var b=document.getElementById('send');if(b){b.addEventListener('click',function(e){e.preventDefault();var a=[].slice.call(document.querySelectorAll('.chk input:checked')).map(function(i){return '- '+i.value});
 var t='Hello VisionMatrix Tech, I took the leak check on your website.'+(a.length?' This sounds like my business:\n'+a.join('\n'):' I would like to talk about my business.');location.href=wa(t)})}
 document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'))})})();
@@ -20,7 +20,7 @@ setInterval(spawn,700);
 new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(lane);
 document.querySelectorAll('.tg button').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-m');S={a:0,l:0,k:0};upd();document.querySelectorAll('.tg button').forEach(function(o){o.classList.toggle('on',o===b)})})})})();
 
-(function(){var P='919966196013',rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function(){var P='919110657751',rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function wa(t){return 'https://wa.me/'+P+'?text='+encodeURIComponent(t)}
 var D={'appointment-care':{n:'clinic',w:'a clinic or salon',l:['Found','Booked','Reminded','Returns'],m:[['c','Hi, can I get an appointment tomorrow?'],['b','Hello! Happy to help. Morning or evening slot?'],['c','Evening please'],['b','Booked for 6:30 pm tomorrow. We will remind you.'],['t','Next day, 9:00 am'],['b','Reminder: your appointment is today at 6:30 pm.']]},
 'sales-dealership':{n:'dealership',w:'a dealership or showroom',l:['Enquiry','Contacted','Followed up','Closed'],m:[['c','Interested in the 2019 SUV you listed.'],['b','Thanks! May we call you? Any budget range in mind?'],['c','Mid range. Call tomorrow.'],['b','Noted. Test drive on Saturday at 11 am?'],['t','Next day'],['b','Reminder: your test drive is Saturday at 11 am.']]},

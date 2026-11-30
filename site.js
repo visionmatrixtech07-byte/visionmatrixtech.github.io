@@ -1,6 +1,6 @@
 (() => {
-  const phone = "+919966196013";
-  const whatsapp = "https://wa.me/919966196013?text=Hello%20VisionMatrix%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20digital%20system%20for%20my%20business.";
+  const phone = "+919110657751";
+  const whatsapp = "https://wa.me/919110657751?text=Hello%20VisionMatrix%20Tech%2C%20I%27d%20like%20to%20discuss%20a%20digital%20system%20for%20my%20business.";
   const logoRoot = "assets/logos/";
   const tools = {
     appsheet: { name: "AppSheet", src: `${logoRoot}appsheet.svg` },
@@ -289,7 +289,7 @@
         link.className = "button button-call header-call";
         link.href = `tel:${phone}`;
         link.textContent = "Call";
-        link.setAttribute("aria-label", "Call VisionMatrix Tech at +91 99661 96013");
+        link.setAttribute("aria-label", "Call VisionMatrix Tech at +91 91106 57751");
         nav.append(link);
       }
     });
@@ -312,7 +312,7 @@
         <a class="mobile-action mobile-whatsapp" href="${whatsapp}" aria-label="Open WhatsApp chat with VisionMatrix Tech">
           <img src="${logoRoot}whatsapp-from-brand-card.png" alt="" width="23" height="23"><span>WhatsApp</span>
         </a>
-        <a class="mobile-action mobile-call" href="tel:${phone}" aria-label="Call VisionMatrix Tech at +91 99661 96013">
+        <a class="mobile-action mobile-call" href="tel:${phone}" aria-label="Call VisionMatrix Tech at +91 91106 57751">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1.03-.24c1.13.37 2.34.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.23.2 2.44.57 3.57a1 1 0 0 1-.24 1.03L6.6 10.8z"/></svg><span>Call</span>
         </a>`;
     });
@@ -371,7 +371,7 @@
         contact.className = "footer-contact";
         contact.innerHTML = `
           <a href="mailto:contact@visionmatrixtech.com">contact@visionmatrixtech.com</a>
-          <a href="tel:${phone}">+91 99661 96013</a>
+          <a href="tel:${phone}">+91 91106 57751</a>
           <a href="https://www.instagram.com/VisionMatrix_Tech/" rel="noopener"><img src="${logoRoot}instagram.svg" alt="">Instagram · @VisionMatrix_Tech</a>
           <a href="https://www.linkedin.com/search/results/companies/?keywords=Vision%20Matrix%20Tech" rel="noopener"><img src="${logoRoot}linkedin.svg" alt="">LinkedIn · Vision Matrix Tech</a>`;
         footer.after(contact);
