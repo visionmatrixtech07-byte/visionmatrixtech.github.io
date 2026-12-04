@@ -163,3 +163,18 @@ footer .fb p{margin:.5em 0}footer .fc>p{margin:0 0 22px}
 footer .ql{flex-direction:column;align-items:flex-start;gap:9px}footer .ql span{min-width:0;margin-bottom:2px;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}}
 
 .kn{font-family:"Noto Sans Kannada","Nirmala UI","Tunga","Kedage",sans-serif;line-height:1.85}
+
+/* clients */
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:26px}
+.cl{display:flex;flex-direction:column;gap:6px;padding:14px 14px 18px;border-radius:22px;background:#fff;border:1px solid var(--l)}
+.cl-img{display:grid;place-items:center;height:150px;border-radius:14px;background:#fff;border:1px solid var(--l);margin-bottom:8px;overflow:hidden}
+.cl-img.dk{background:#000;border-color:#000}
+.cl-img img{max-width:82%;max-height:118px;width:auto;height:auto;object-fit:contain}
+.cl h3{font-size:1.08rem;margin:0}
+.cl p{margin:0;font-size:.92rem;color:#51608a}
+.cl-loc{align-self:flex-start;margin-top:4px;padding:4px 12px;border-radius:999px;background:var(--m);color:var(--b);font-weight:600;font-size:.82rem}
+.cl-grid.sm .cl-img{height:110px}
+.cl-grid.sm .cl-img img{max-height:84px}
+
+.cl-grid.lg{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}.cl-grid.lg .cl-img{height:176px}.cl-grid.lg .cl-img img{max-height:136px}
+@media(max-width:600px){.cl-grid,.cl-grid.lg{grid-template-columns:repeat(2,1fr);gap:12px}.cl-grid .cl-img,.cl-grid.lg .cl-img{height:104px}.cl-grid .cl-img img,.cl-grid.lg .cl-img img{max-height:78px;max-width:86%}.cl-grid h3{font-size:1rem}.cl-grid .cl p{font-size:.88rem;line-height:1.4}}
