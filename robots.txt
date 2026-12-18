@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://visionmatrixtech.com/sitemap.xml
+Sitemap: https://oroservices.co.in/sitemap.xml
