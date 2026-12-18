@@ -49,14 +49,25 @@ chips.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribu
 if(rp)rp.addEventListener('click',function(){play(cur)});
 new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(chat);play(cur)})();
 
-(function(){var s=document.getElementById('dw');if(!s)return;if(new Date()>new Date('2026-11-14T00:00:00+05:30')){s.remove();return}
-var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,b=document.getElementById('dwb');if(rm){b.remove();return}
-var c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);var x=c.getContext('2d'),W,H,P=[],on=true,d=Math.min(devicePixelRatio||1,2),C=['#ffd166','#ff9f1c','#ff4d6d','#ffe29a','#4cc9f0','#f72585','#fff3b0'];
-try{if(localStorage.getItem('dwoff')==='1'){on=false;b.textContent='Crackers: off'}}catch(e){}
+(function(){var s=document.getElementById('dw');if(!s)return;var n=new Date();if(n>new Date('2027-01-06T00:00:00+05:30')){s.remove();return}
+var ny=n>=new Date('2026-12-26T00:00:00+05:30');s.classList.add(ny?'ny':'xm');s.querySelector('span').textContent=ny?'Happy New Year 2027 from VisionMatrix Tech. May every enquiry this year become a customer.':'Merry Christmas from VisionMatrix Tech. Wishing you joy and a strong year ahead.';
+var b=document.getElementById('dwb');if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.remove();return}
+var c=document.createElement('canvas');c.id='fx';document.body.appendChild(c);var x=c.getContext('2d'),W,H,P=[],on=true,run=false,d=Math.min(devicePixelRatio||1,2),K=ny?['#ffd166','#4cc9f0','#f72585','#7a5cff','#fff']:['#fff','#ff4d4d','#2fbf71','#ffd166'],E=ny?['\uD83C\uDF89','\u2728','\uD83C\uDF8A','\uD83E\uDD42']:['\uD83C\uDF84','\u2744\uFE0F','\uD83C\uDF81','\u2728'];
+try{if(localStorage.getItem('fxoff')==='1'){on=false;b.textContent='Effects: off'}}catch(e){}
 function rs(){W=c.width=innerWidth*d;H=c.height=innerHeight*d}rs();addEventListener('resize',rs);
-function burst(px,py){var a=C[Math.random()*C.length|0],z=C[Math.random()*C.length|0],n=56;for(var i=0;i<n;i++){var g=Math.PI*2*i/n+Math.random()*.2,v=(Math.random()*3+1.5)*d;P.push({x:px*d,y:py*d,vx:Math.cos(g)*v,vy:Math.sin(g)*v,l:1,c:i%2?a:z,s:(Math.random()*1.8+1)*d})}}
-function sky(){burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.3))}
-function tick(){if(P.length||on){x.clearRect(0,0,W,H);for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.045*d;p.vx*=.985;p.vy*=.985;p.l-=.013;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,6.3);x.fill()}x.globalAlpha=1}requestAnimationFrame(tick)}tick();
-if(on)for(var k=0;k<6;k++)setTimeout(function(){if(on&&!document.hidden)sky()},500+k*900);
-b.addEventListener('click',function(){on=!on;b.textContent='Crackers: '+(on?'on':'off');try{localStorage.setItem('dwoff',on?'0':'1')}catch(e){}if(on)sky();else P.length=0});
-document.addEventListener('pointerdown',function(e){if(on&&!e.target.closest('button,a,input,summary,label,select'))burst(e.clientX,e.clientY)});s.querySelector('span').addEventListener('click',function(){if(on)sky()})})();
+function r(a){return a[Math.random()*a.length|0]}
+function fall(){P.push({k:ny?1:0,x:Math.random()*W,y:-10,vx:(Math.random()-.5)*d,vy:(Math.random()*1.2+.7)*d,r:(Math.random()*2.5+1.5)*d,c:r(K),a:0,g:0})}
+function fl(){P.push({k:2,x:Math.random()*W,y:H+30,vx:(Math.random()-.5)*.5*d,vy:-(Math.random()*.8+.6)*d,r:(Math.random()*8+16)*d,e:r(E),a:0,g:0})}
+function pop(sd){for(var i=0;i<26;i++){var g=-Math.PI/2+(sd?-.5:.5)*Math.random()+(Math.random()-.5)*.6,v=(Math.random()*7+5)*d;P.push({k:1,x:sd?W-10*d:10*d,y:H-10*d,vx:Math.cos(g)*v,vy:Math.sin(g)*v,r:(Math.random()*3+2)*d,c:r(K),a:Math.random()*6,g:.22*d})}}
+function tick(){x.clearRect(0,0,W,H);if(on&&!document.hidden&&P.length<170&&Math.random()<.4)fall();
+for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.a+=.08;if(p.y>H+20||p.y<-60||p.x<-40||p.x>W+40){P.splice(i,1);continue}
+if(p.k===2){x.font=p.r+'px serif';x.globalAlpha=.85;x.fillText(p.e,p.x,p.y)}else{x.globalAlpha=.9;x.fillStyle=p.c;if(p.k===0){x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}else{x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()}}}
+x.globalAlpha=1;if(on)requestAnimationFrame(tick);else run=false}
+function go(){if(!run){run=true;requestAnimationFrame(tick)}}
+setInterval(function(){if(on&&!document.hidden&&P.length<200)fl()},1800);setInterval(function(){if(on&&!document.hidden){pop(0);pop(1)}},4500);
+b.addEventListener('click',function(){on=!on;b.textContent='Effects: '+(on?'on':'off');try{localStorage.setItem('fxoff',on?'0':'1')}catch(e){}if(on)go();else{P.length=0;x.clearRect(0,0,W,H)}});
+if(on)go()})();
+(function(){var P='919110657751',F={a:['Get found on Google','local-seo.html','Local SEO and a Google Business Profile put you on Maps and in near me searches.','I want to get found on Google in my area.'],b:['Fix the enquiry gap','whatsapp-automation-crm.html','WhatsApp auto-replies answer in seconds, even when you are busy or closed.','Enquiries to my business go unanswered.'],c:['Get more enquiries','lead-generation.html','Ads, local SEO and WhatsApp follow-up work together to bring the right people in.','I want more enquiries for my business.'],d:['Stop forgetting leads','whatsapp-automation-crm.html','A simple CRM with reminders so every lead has an owner and a next step.','My leads get forgotten after the first call.'],e:['POS and billing setup','retail-commerce.html','Billing and POS set up with tools you already use, connected to your customer list.','I need POS and billing setup for my shop.']};
+var fr=document.getElementById('fr');if(fr)document.querySelectorAll('.fd button').forEach(function(b){b.addEventListener('click',function(){var v=F[b.getAttribute('data-k')];document.querySelectorAll('.fd button').forEach(function(o){o.classList.toggle('on',o===b)});document.getElementById('ft').textContent=v[2];var l=document.getElementById('fl');l.href=v[1];l.textContent='See: '+v[0];document.getElementById('fw').href='https://wa.me/'+P+'?text='+encodeURIComponent('Hello VisionMatrix Tech, '+v[3]);fr.hidden=false})});
+var cn=document.querySelectorAll('.cn');if(cn.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);var t=e.target,m=+t.getAttribute('data-n'),s=null;function st(ts){s=s||ts;var p=Math.min((ts-s)/1200,1);t.textContent=Math.round(m*p);if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)})},{threshold:.5});cn.forEach(function(e){e.textContent=0;o.observe(e)})}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',t=h.indexOf('wa.me')>-1?'whatsapp_click':h.indexOf('tel:')===0?'call_click':'';if(!t)return;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:t,page:location.pathname});if(window.gtag)gtag('event',t,{page_path:location.pathname})})})();
