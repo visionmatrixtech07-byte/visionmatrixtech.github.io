@@ -23,7 +23,7 @@ IMPORTANT:
 - Keep every file at the repository root, not inside a subfolder.
 - GitHub Pages filenames are case-sensitive. The website expects exactly visionmatrix.jpeg.
 - Do not delete CNAME or the Google verification file.
-- The WhatsApp enquiry form prepares a message for +91 91106 57751. The customer must review it and tap Send in WhatsApp.
+- The WhatsApp enquiry form prepares a message for +91 99661 96013. The customer must review it and tap Send in WhatsApp.
 - This package does not include analytics tracking or a paid form service.
 
 After upload, verify:

@@ -295,7 +295,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `Situation: ${formElement("message").value.trim()}`
     ];
 
-    const whatsappUrl = `https://wa.me/919110657751?text=${encodeURIComponent(lines.join("\n"))}`;
+    const whatsappUrl = `https://wa.me/919966196013?text=${encodeURIComponent(lines.join("\n"))}`;
     const whatsappWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 
     if (whatsappWindow) {
