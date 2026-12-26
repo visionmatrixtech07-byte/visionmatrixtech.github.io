@@ -260,18 +260,31 @@ footer .ql{flex-direction:column;align-items:flex-start;gap:9px}footer .ql span{
   background:rgba(255,255,255,.16);
   box-shadow:0 10px 24px rgba(10,6,28,.28);
 }
-.hero-copy{max-width:760px}
+.sec,.sys-stage{scroll-margin-top:68px}
+.hero-copy{max-width:740px}
+.hero-home{
+  display:flex;
+  align-items:center;
+  min-height:calc(100vh - 68px);
+  min-height:calc(100svh - 68px);
+  padding:72px 0 76px;
+}
+.hero-home .w{width:100%}
 .hero-home .fl span{
   background:rgba(12,10,28,.34);
   border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 12px 30px rgba(10,6,28,.24);
 }
+.hero-home .fl span:nth-child(3){display:block}
 .hero-home .fl small{color:#fff4a3}
 @media(min-width:1080px){
-  .hero-home .w{display:flex;align-items:center;justify-content:space-between;gap:40px}
-  .hero-home .fl{position:static;display:flex;flex:none;width:256px;margin-top:0}
+  .hero-home .w{display:flex;align-items:center;justify-content:space-between;gap:48px}
+  .hero-home .fl{position:static;display:flex;flex:none;width:280px;gap:16px;margin-top:0}
+  .hero-home .fl span:nth-child(2){margin-left:22px}
 }
 @media(max-width:760px){
   .hero{padding:48px 0 44px}
+  .hero-home{min-height:calc(100svh - 134px);padding:44px 0 56px}
 }
 
 /* === Separated Systems Demo Section (Dark Charcoal / Obsidian) === */
